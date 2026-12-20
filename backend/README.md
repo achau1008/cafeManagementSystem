@@ -13,23 +13,24 @@ npm run dev              # auto-restarts on file changes
 # or: npm start
 ```
 
-Server: http://localhost:4000  - Health check: http://localhost:4000/api/health
+Server: http://localhost:4000 - Health check: http://localhost:4000/api/health
 Requires Node.js 22 or newer (same as your frontend).
 
 ## 2. Environment variables (.env)
 
-| Variable | What it does |
-|---|---|
-| `PORT` | Port the backend listens on (4000, because Next.js uses 3000). |
-| `NODE_ENV` | `development` or `production`. In production, cookies are `Secure` (HTTPS only). |
-| `FRONTEND_URL` | Exact address of your Next.js app. CORS only allows this origin. |
-| `JWT_SECRET` | Secret used to sign tokens. Anyone who knows it can forge logins. Make it long and random. |
-| `JWT_EXPIRES_IN` | How long a token is valid (`15m`, `1h`, `1d`...). |
-| `COOKIE_MAX_AGE_DAYS` | How long the browser keeps the cookie. Keep it matching `JWT_EXPIRES_IN`. |
-| `COOKIE_SAME_SITE` | `lax` (default), `strict` or `none`. Use `none` only when frontend and backend are on different domains over HTTPS. |
-| `ADMIN_*`, `KITCHEN_*` | Name, email and password of the starter admin and kitchen accounts created at every startup. |
+| Variable               | What it does                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                 | Port the backend listens on (4000, because Next.js uses 3000).                                                      |
+| `NODE_ENV`             | `development` or `production`. In production, cookies are `Secure` (HTTPS only).                                    |
+| `FRONTEND_URL`         | Exact address of your Next.js app. CORS only allows this origin.                                                    |
+| `JWT_SECRET`           | Secret used to sign tokens. Anyone who knows it can forge logins. Make it long and random.                          |
+| `JWT_EXPIRES_IN`       | How long a token is valid (`15m`, `1h`, `1d`...).                                                                   |
+| `COOKIE_MAX_AGE_DAYS`  | How long the browser keeps the cookie. Keep it matching `JWT_EXPIRES_IN`.                                           |
+| `COOKIE_SAME_SITE`     | `lax` (default), `strict` or `none`. Use `none` only when frontend and backend are on different domains over HTTPS. |
+| `ADMIN_*`, `KITCHEN_*` | Name, email and password of the starter admin and kitchen accounts created at every startup.                        |
 
 Generate a secret:
+
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
@@ -53,23 +54,23 @@ backend/
 
 ## 4. Starter accounts
 
-| Role | Email | Password |
-|---|---|---|
-| admin | admin@cafe.com | Admin@12345 |
+| Role    | Email            | Password      |
+| ------- | ---------------- | ------------- |
+| admin   | admin@cafe.com   | Admin@12345   |
 | kitchen | kitchen@cafe.com | Kitchen@12345 |
 
 Customers create their own account with `/api/auth/register`.
 
 ## 5. API reference
 
-| Method | URL | Who can call | Body |
-|---|---|---|---|
-| POST | /api/auth/register | anyone (creates a **customer**) | `{ "name", "email", "password" }` |
-| POST | /api/auth/login | anyone | `{ "email", "password" }` |
-| POST | /api/auth/logout | anyone | none |
-| GET | /api/auth/me | any logged-in user | none |
-| GET | /api/admin/dashboard | admin only | none |
-| GET | /api/kitchen/orders | kitchen only | none |
+| Method | URL                  | Who can call                    | Body                              |
+| ------ | -------------------- | ------------------------------- | --------------------------------- |
+| POST   | /api/auth/register   | anyone (creates a **customer**) | `{ "name", "email", "password" }` |
+| POST   | /api/auth/login      | anyone                          | `{ "email", "password" }`         |
+| POST   | /api/auth/logout     | anyone                          | none                              |
+| GET    | /api/auth/me         | any logged-in user              | none                              |
+| GET    | /api/admin/dashboard | admin only                      | none                              |
+| GET    | /api/kitchen/orders  | kitchen only                    | none                              |
 
 Status codes: 200 OK, 201 Created, 400 bad input, 401 not logged in / bad credentials, 403 logged in but wrong role, 404 unknown route, 409 email already used, 500 server error.
 
@@ -96,7 +97,7 @@ Browsers only send the cookie if you opt in:
 fetch("http://localhost:4000/api/auth/login", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  credentials: "include",          // required for cookies
+  credentials: "include", // required for cookies
   body: JSON.stringify({ email, password }),
 });
 ```

@@ -54,7 +54,9 @@ function seedStaffUsers() {
 
   for (const member of staff) {
     if (!member.email || !member.password) {
-      console.warn(`Skipping ${member.role} seed: email or password missing in .env`);
+      console.warn(
+        `Skipping ${member.role} seed: email or password missing in .env`,
+      );
       continue;
     }
     createUser({
@@ -67,4 +69,11 @@ function seedStaffUsers() {
   }
 }
 
-module.exports = { users, findByEmail, findById, createUser, toPublicUser, seedStaffUsers };
+module.exports = {
+  users,
+  findByEmail,
+  findById,
+  createUser,
+  toPublicUser,
+  seedStaffUsers,
+};

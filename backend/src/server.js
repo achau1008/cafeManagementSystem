@@ -13,7 +13,9 @@ const { seedStaffUsers } = require("./data/users");
 
 // Refuse to start without a proper secret; a missing secret would be a security hole.
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
-  console.error("JWT_SECRET is missing or too short. Copy .env.example to .env and set it.");
+  console.error(
+    "JWT_SECRET is missing or too short. Copy .env.example to .env and set it.",
+  );
   process.exit(1);
 }
 
@@ -30,11 +32,11 @@ app.use(
       callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
-  })
+  }),
 );
 
-app.use(express.json());   // lets us read JSON from req.body
-app.use(cookieParser());   // lets us read cookies from req.cookies
+app.use(express.json()); // lets us read JSON from req.body
+app.use(cookieParser()); // lets us read cookies from req.cookies
 
 // Simple check that the server is running.
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));

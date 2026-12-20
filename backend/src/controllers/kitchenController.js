@@ -2,7 +2,12 @@
 // There is no real orders feature yet, so this returns sample data.
 function getOrders(req, res) {
   const sampleOrders = [
-    { id: 101, table: 4, items: ["Cappuccino", "Croissant"], status: "preparing" },
+    {
+      id: 101,
+      table: 4,
+      items: ["Cappuccino", "Croissant"],
+      status: "preparing",
+    },
     { id: 102, table: 7, items: ["Iced Latte"], status: "pending" },
   ];
 
