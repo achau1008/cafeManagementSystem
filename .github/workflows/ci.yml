@@ -33,14 +33,30 @@ jobs:
         run: npm ci
         working-directory: backend
 
-      - name: Check formatting
+      # - name: Check formatting
+      #   run: npm run format:check
+
+      # - name: Lint
+      #   run: npm run lint
+
+      # - name: Type check
+      #   run: npm run typecheck
+
+      # - name: Build
+      #   run: npm run build
+
+      - name: Backend formatting
         run: npm run format:check
+        working-directory: backend
 
-      - name: Lint
+      - name: Backend lint
         run: npm run lint
+        working-directory: backend
 
-      - name: Type check
+      - name: Backend type check
         run: npm run typecheck
+        working-directory: backend
 
-      - name: Build
+      - name: Backend build
         run: npm run build
+        working-directory: backend
