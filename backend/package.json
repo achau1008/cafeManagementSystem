@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "lint": "eslint .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
@@ -21,7 +22,7 @@
     "jsonwebtoken": "^9.0.2"
   },
   "devDependencies": {
-    "eslint": "^10.17.0",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "eslint": "^10.17.0"
   }
 }
