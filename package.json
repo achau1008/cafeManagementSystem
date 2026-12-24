@@ -1,0 +1,24 @@
+{
+  "name": "cafemanagementsystem",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/achau1008/cafeManagementSystem.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/achau1008/cafeManagementSystem/issues"
+  },
+  "homepage": "https://github.com/achau1008/cafeManagementSystem#readme",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}

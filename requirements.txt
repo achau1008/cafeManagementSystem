@@ -1,0 +1,7 @@
+# Python dependencies for Cafe Management System
+# SQLite3 is built into Python, no installation needed
+
+# Optional: For enhanced database management
+# flask==3.0.0  # If you want to build a Flask API
+# fastapi==0.104.1  # If you want to build a FastAPI
+# uvicorn==0.24.0  # ASGI server for FastAPI
